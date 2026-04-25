@@ -1,0 +1,17 @@
+C:\Tarea\SGBTD\SGBTD.Data\bin\Debug\net8.0\SGBTD.Data.deps.json
+C:\Tarea\SGBTD\SGBTD.Data\bin\Debug\net8.0\SGBTD.Data.runtimeconfig.json
+C:\Tarea\SGBTD\SGBTD.Data\bin\Debug\net8.0\SGBTD.Data.dll
+C:\Tarea\SGBTD\SGBTD.Data\bin\Debug\net8.0\SGBTD.Data.pdb
+C:\Tarea\SGBTD\SGBTD.Data\bin\Debug\net8.0\SGBTD.Shared.dll
+C:\Tarea\SGBTD\SGBTD.Data\bin\Debug\net8.0\SGBTD.Shared.pdb
+C:\Tarea\SGBTD\SGBTD.Data\obj\Debug\net8.0\SGBTD.Data.csproj.AssemblyReference.cache
+C:\Tarea\SGBTD\SGBTD.Data\obj\Debug\net8.0\SGBTD.Data.GeneratedMSBuildEditorConfig.editorconfig
+C:\Tarea\SGBTD\SGBTD.Data\obj\Debug\net8.0\SGBTD.Data.AssemblyInfoInputs.cache
+C:\Tarea\SGBTD\SGBTD.Data\obj\Debug\net8.0\SGBTD.Data.AssemblyInfo.cs
+C:\Tarea\SGBTD\SGBTD.Data\obj\Debug\net8.0\SGBTD.Data.csproj.CoreCompileInputs.cache
+C:\Tarea\SGBTD\SGBTD.Data\obj\Debug\net8.0\SGBTD.Data.csproj.Up2Date
+C:\Tarea\SGBTD\SGBTD.Data\obj\Debug\net8.0\SGBTD.Data.dll
+C:\Tarea\SGBTD\SGBTD.Data\obj\Debug\net8.0\refint\SGBTD.Data.dll
+C:\Tarea\SGBTD\SGBTD.Data\obj\Debug\net8.0\SGBTD.Data.pdb
+C:\Tarea\SGBTD\SGBTD.Data\obj\Debug\net8.0\SGBTD.Data.genruntimeconfig.cache
+C:\Tarea\SGBTD\SGBTD.Data\obj\Debug\net8.0\ref\SGBTD.Data.dll

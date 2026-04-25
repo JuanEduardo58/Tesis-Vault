@@ -1,0 +1,11 @@
+C:\Tarea\SGBTD\SGBTD.Shared\bin\Debug\net8.0\SGBTD.Shared.deps.json
+C:\Tarea\SGBTD\SGBTD.Shared\bin\Debug\net8.0\SGBTD.Shared.dll
+C:\Tarea\SGBTD\SGBTD.Shared\bin\Debug\net8.0\SGBTD.Shared.pdb
+C:\Tarea\SGBTD\SGBTD.Shared\obj\Debug\net8.0\SGBTD.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Tarea\SGBTD\SGBTD.Shared\obj\Debug\net8.0\SGBTD.Shared.AssemblyInfoInputs.cache
+C:\Tarea\SGBTD\SGBTD.Shared\obj\Debug\net8.0\SGBTD.Shared.AssemblyInfo.cs
+C:\Tarea\SGBTD\SGBTD.Shared\obj\Debug\net8.0\SGBTD.Shared.csproj.CoreCompileInputs.cache
+C:\Tarea\SGBTD\SGBTD.Shared\obj\Debug\net8.0\SGBTD.Shared.dll
+C:\Tarea\SGBTD\SGBTD.Shared\obj\Debug\net8.0\refint\SGBTD.Shared.dll
+C:\Tarea\SGBTD\SGBTD.Shared\obj\Debug\net8.0\SGBTD.Shared.pdb
+C:\Tarea\SGBTD\SGBTD.Shared\obj\Debug\net8.0\ref\SGBTD.Shared.dll

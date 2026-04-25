@@ -1,0 +1,830 @@
+<Window x:Class="SGBTD.Client.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SGBTD — Biblioteca de Tesis Digitales"
+        Height="780" Width="1200"
+        MinHeight="680" MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#0D0F14"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+
+        <!-- ═══ PINCELES ═══ -->
+        <SolidColorBrush x:Key="BgBrush"       Color="#0D0F14"/>
+        <SolidColorBrush x:Key="SurfaceBrush"  Color="#161920"/>
+        <SolidColorBrush x:Key="Surface2Brush" Color="#1E2229"/>
+        <SolidColorBrush x:Key="BorderBrush2"  Color="#28303D"/>
+        <SolidColorBrush x:Key="TextBrush"     Color="#E8EAF0"/>
+        <SolidColorBrush x:Key="MutedBrush"    Color="#8B8F9E"/>
+        <SolidColorBrush x:Key="AccentBrush"   Color="#4F8EF7"/>
+        <SolidColorBrush x:Key="GreenBrush"    Color="#38D9A9"/>
+        <SolidColorBrush x:Key="AmberBrush"    Color="#F0A500"/>
+        <SolidColorBrush x:Key="DangerBrush"   Color="#E05252"/>
+
+        <!-- ═══ ESTILOS DE CELDA (DataGrid) ═══ -->
+        <Style x:Key="MutedMonoCell" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#8B8F9E"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize"   Value="11"/>
+        </Style>
+        <Style x:Key="GreenMonoCell" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#38D9A9"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize"   Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="AccentCell" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#4F8EF7"/>
+        </Style>
+        <Style x:Key="AmberCell" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#F0A500"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <!-- ═══ TextBlock global ═══ -->
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E8EAF0"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+
+        <!-- ═══ BOTÓN PRIMARIO (azul) ═══ -->
+        <Style x:Key="BtnPrimary" TargetType="Button">
+            <Setter Property="Background"      Value="#4F8EF7"/>
+            <Setter Property="Foreground"      Value="White"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="FontWeight"      Value="SemiBold"/>
+            <Setter Property="Padding"         Value="16,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#6BA3F9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#3A78E6"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Background" Value="#2A3244"/>
+                                <Setter Property="Foreground" Value="#505A6E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ═══ BOTÓN SECUNDARIO (surface) ═══ -->
+        <Style x:Key="BtnSecondary" TargetType="Button">
+            <Setter Property="Background"      Value="#1E2229"/>
+            <Setter Property="Foreground"      Value="#E8EAF0"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="Padding"         Value="14,8"/>
+            <Setter Property="BorderBrush"     Value="#28303D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background"  Value="#252B35"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#4F8EF7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ═══ BOTÓN DANGER (rojo) ═══ -->
+        <Style x:Key="BtnDanger" TargetType="Button">
+            <Setter Property="Background"      Value="#1E2229"/>
+            <Setter Property="Foreground"      Value="#E05252"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="Padding"         Value="10,8"/>
+            <Setter Property="BorderBrush"     Value="#28303D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background"  Value="#3A1A1A"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#E05252"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ═══ NAV BUTTON (RadioButton lateral) ═══ -->
+        <Style x:Key="NavBtn" TargetType="RadioButton">
+            <Setter Property="Background"      Value="Transparent"/>
+            <Setter Property="Foreground"      Value="#8B8F9E"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="Padding"         Value="12,9"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="GroupName"       Value="NavGroup"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}" Margin="0,1">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="ico"
+                                           Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                           FontSize="13" Width="22"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           VerticalAlignment="Center"/>
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1E2229"/>
+                                <Setter Property="Foreground" Value="#E8EAF0"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1A2744"/>
+                                <Setter Property="Foreground" Value="#4F8EF7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ═══ TEXTBOX OSCURO ═══ -->
+        <Style x:Key="DarkInput" TargetType="TextBox">
+            <Setter Property="Background"      Value="#1E2229"/>
+            <Setter Property="Foreground"      Value="#E8EAF0"/>
+            <Setter Property="CaretBrush"      Value="#4F8EF7"/>
+            <Setter Property="BorderBrush"     Value="#28303D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding"         Value="12,8"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#4F8EF7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ═══ STAT CARD ═══ -->
+        <Style x:Key="StatCard" TargetType="Border">
+            <Setter Property="Background"      Value="#161920"/>
+            <Setter Property="BorderBrush"     Value="#28303D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius"    Value="10"/>
+            <Setter Property="Padding"         Value="20,16"/>
+            <Setter Property="Margin"          Value="0,0,12,0"/>
+        </Style>
+
+        <!-- ═══ TABLE CARD ═══ -->
+        <Style x:Key="TableCard" TargetType="Border">
+            <Setter Property="Background"      Value="#161920"/>
+            <Setter Property="BorderBrush"     Value="#28303D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius"    Value="10"/>
+        </Style>
+
+        <!-- ═══ DATAGRID ═══ -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background"              Value="Transparent"/>
+            <Setter Property="RowBackground"           Value="Transparent"/>
+            <Setter Property="AlternatingRowBackground" Value="#0D1018"/>
+            <Setter Property="Foreground"              Value="#E8EAF0"/>
+            <Setter Property="BorderThickness"         Value="0"/>
+            <Setter Property="GridLinesVisibility"     Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#1C2230"/>
+            <Setter Property="RowHeight"               Value="44"/>
+            <Setter Property="FontSize"                Value="13"/>
+            <Setter Property="ColumnHeaderHeight"      Value="38"/>
+            <Setter Property="SelectionMode"           Value="Single"/>
+            <Setter Property="CanUserAddRows"          Value="False"/>
+            <Setter Property="CanUserDeleteRows"       Value="False"/>
+            <Setter Property="CanUserResizeRows"       Value="False"/>
+            <Setter Property="AutoGenerateColumns"     Value="False"/>
+            <Setter Property="IsReadOnly"              Value="True"/>
+            <Setter Property="HeadersVisibility"       Value="Column"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background"      Value="#1E2229"/>
+            <Setter Property="Foreground"      Value="#8B8F9E"/>
+            <Setter Property="FontSize"        Value="11"/>
+            <Setter Property="FontWeight"      Value="SemiBold"/>
+            <Setter Property="Padding"         Value="14,0"/>
+            <Setter Property="BorderBrush"     Value="#28303D"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridColumnHeader">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <TextBlock Text="{TemplateBinding Content}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       FontWeight="{TemplateBinding FontWeight}"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGridRow">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridRow">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="#1C2230"
+                                BorderThickness="0,0,0,1">
+                            <SelectiveScrollingGrid>
+                                <DataGridCellsPresenter/>
+                            </SelectiveScrollingGrid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bd" Property="Background"  Value="#1A2744"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#4F8EF7"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#181D26"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding"         Value="14,0"/>
+            <Setter Property="Foreground"      Value="#E8EAF0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Padding="{TemplateBinding Padding}" Background="Transparent">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ═══ SCROLLBAR MINIMALISTA ═══ -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width"      Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid>
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Opacity="0" Command="ScrollBar.LineUpCommand"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border Background="#28303D" CornerRadius="3" Margin="1"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Opacity="0" Command="ScrollBar.LineDownCommand"/>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <!-- ═══════════════════════════════════════════════════════
+         ROOT: Sidebar (220px) | Main Content
+         ═══════════════════════════════════════════════════════ -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ══════════════════ SIDEBAR ══════════════════ -->
+        <Border Grid.Column="0"
+                Background="#161920"
+                BorderBrush="#28303D"
+                BorderThickness="0,0,1,0">
+            <DockPanel>
+
+                <!-- Logo -->
+                <Border DockPanel.Dock="Top"
+                        Padding="16,18,16,16"
+                        BorderBrush="#28303D"
+                        BorderThickness="0,0,0,1">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="#4F8EF7" CornerRadius="8"
+                                Width="34" Height="34" Margin="0,0,10,0">
+                            <TextBlock Text="TD" Foreground="White" FontWeight="Bold"
+                                       FontSize="12" FontFamily="Consolas"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="SGBTD" Foreground="White"
+                                       FontSize="13" FontWeight="SemiBold" FontFamily="Consolas"/>
+                            <TextBlock Text="Biblioteca Digital"
+                                       Foreground="#8B8F9E" FontSize="10"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Status API -->
+                <Border DockPanel.Dock="Bottom" Padding="14,8">
+                    <Border Background="#0D2E24" CornerRadius="6" Padding="10,6">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="6" Height="6" Fill="#38D9A9"
+                                     VerticalAlignment="Center" Margin="0,0,7,0"/>
+                            <TextBlock Text="API Conectada" Foreground="#38D9A9"
+                                       FontSize="11" FontFamily="Consolas"/>
+                        </StackPanel>
+                    </Border>
+                </Border>
+
+                <!-- User chip -->
+                <Border DockPanel.Dock="Bottom" Padding="14,0"
+                        BorderBrush="#28303D" BorderThickness="0,1,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,10">
+                        <Border Background="#38D9A9" CornerRadius="16"
+                                Width="32" Height="32" Margin="0,0,10,0">
+                            <TextBlock Text="JM" Foreground="#0D2E24" FontWeight="SemiBold"
+                                       FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="J. Monagas" FontSize="13"/>
+                            <TextBlock Text="Administrador" Foreground="#8B8F9E" FontSize="10"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Nav links -->
+                <StackPanel Margin="8,14,8,0">
+                    <RadioButton x:Name="NavTesis"
+                                 Style="{StaticResource NavBtn}" Tag="▦ "
+                                 IsChecked="True"
+                                 Click="Nav_Tesis">
+                        <TextBlock Text="Catálogo de Tesis"/>
+                    </RadioButton>
+                    <RadioButton x:Name="NavAutores"
+                                 Style="{StaticResource NavBtn}" Tag="◉ "
+                                 Click="Nav_Autores">
+                        <TextBlock Text="Autores"/>
+                    </RadioButton>
+                    <RadioButton x:Name="NavPrestamos"
+                                 Style="{StaticResource NavBtn}" Tag="◫ "
+                                 Click="Nav_Prestamos">
+                        <TextBlock Text="Préstamos Digitales"/>
+                    </RadioButton>
+                    <RadioButton x:Name="NavResenas"
+                                 Style="{StaticResource NavBtn}" Tag="★ "
+                                 Click="Nav_Resenas">
+                        <TextBlock Text="Reseñas"/>
+                    </RadioButton>
+                    <Separator Background="#28303D" Height="1" Margin="4,12"/>
+                    <RadioButton x:Name="NavDashboard"
+                                 Style="{StaticResource NavBtn}" Tag="◈ "
+                                 Click="Nav_Dashboard">
+                        <TextBlock Text="Dashboard"/>
+                    </RadioButton>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ══════════════════ MAIN AREA ══════════════════ -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="54"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="28"/>
+            </Grid.RowDefinitions>
+
+            <!-- TOP BAR -->
+            <Border Grid.Row="0" Background="#161920"
+                    BorderBrush="#28303D" BorderThickness="0,0,0,1">
+                <Grid Margin="24,0">
+                    <TextBlock x:Name="PageTitle"
+                               Text="Catálogo de Tesis"
+                               FontSize="15" FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="LoadingHint" Text="Cargando…"
+                               Foreground="#8B8F9E" FontSize="12" FontFamily="Consolas"
+                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                               Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+
+            <!-- ───────── PAGE: TESIS ───────── -->
+            <Grid x:Name="PageTesis" Grid.Row="1" Margin="24,20,24,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="14"/>
+                    <RowDefinition Height="38"/>
+                    <RowDefinition Height="14"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Stats -->
+                <UniformGrid Grid.Row="0" Columns="4" Rows="1">
+                    <Border Style="{StaticResource StatCard}">
+                        <StackPanel>
+                            <TextBlock Text="TESIS REGISTRADAS" Foreground="#8B8F9E" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="StTotalTesis" Text="—" Foreground="#4F8EF7" FontFamily="Consolas" FontSize="28" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource StatCard}">
+                        <StackPanel>
+                            <TextBlock Text="DESCARGAS TOTALES" Foreground="#8B8F9E" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="StDescargas" Text="—" Foreground="#38D9A9" FontFamily="Consolas" FontSize="28" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource StatCard}">
+                        <StackPanel>
+                            <TextBlock Text="CALIFICACIÓN PROM." Foreground="#8B8F9E" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="StCalificacion" Text="—" Foreground="#F0A500" FontFamily="Consolas" FontSize="28" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource StatCard}" Margin="0">
+                        <StackPanel>
+                            <TextBlock Text="PRÉSTAMOS ACTIVOS" Foreground="#8B8F9E" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="StPrestamos" Text="—" Foreground="#E05252" FontFamily="Consolas" FontSize="28" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- Search + button -->
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0"
+                             Style="{StaticResource DarkInput}" Height="38"
+                             Text="{Binding TerminoBusqueda, UpdateSourceTrigger=PropertyChanged}">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Return" Command="{Binding BuscarCommand}"/>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                    <Button Grid.Column="2" Content="Buscar"
+                            Style="{StaticResource BtnSecondary}" Height="38"
+                            Command="{Binding BuscarCommand}"/>
+                    <Button Grid.Column="4" Content="+ Nueva Tesis"
+                            Style="{StaticResource BtnPrimary}" Height="38"
+                            Click="AbrirModalNuevaTesis"/>
+                </Grid>
+
+                <!-- Table -->
+                <Border Grid.Row="4" Style="{StaticResource TableCard}">
+                    <DataGrid x:Name="GridTesis"
+                              ItemsSource="{Binding Tesis}"
+                              SelectedItem="{Binding Seleccionada}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"    Binding="{Binding TesisId}"    Width="55"  ElementStyle="{StaticResource MutedMonoCell}"/>
+                            <DataGridTextColumn Header="Título" Binding="{Binding Titulo}"     Width="*"/>
+                            <DataGridTextColumn Header="Autor"  Binding="{Binding AutorNombre}" Width="170"/>
+                            <DataGridTextColumn Header="Año"   Binding="{Binding Anio}"        Width="60"  ElementStyle="{StaticResource MutedMonoCell}"/>
+                            <DataGridTextColumn Header="↓"     Binding="{Binding Descargas}"   Width="60"  ElementStyle="{StaticResource GreenMonoCell}"/>
+                            <DataGridTemplateColumn Header="Acciones" Width="190">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Content="↓ Descargar"
+                                                    Style="{StaticResource BtnPrimary}"
+                                                    Padding="10,5" Margin="0,0,6,0"
+                                                    Command="{Binding DataContext.DescargarCommand,
+                                                              RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                            <Button Content="✕"
+                                                    Style="{StaticResource BtnDanger}"
+                                                    Padding="9,5"
+                                                    Click="EliminarTesis_Click"
+                                                    Tag="{Binding TesisId}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </Grid>
+
+            <!-- ───────── PAGE: AUTORES ───────── -->
+            <Grid x:Name="PageAutores" Grid.Row="1" Margin="24,20,24,20" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="14"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <TextBlock Text="Autores Registrados" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Button HorizontalAlignment="Right" Content="+ Nuevo Autor"
+                            Style="{StaticResource BtnPrimary}" Height="36" Click="AbrirModalNuevoAutor"/>
+                </Grid>
+                <Border Grid.Row="2" Style="{StaticResource TableCard}">
+                    <DataGrid x:Name="GridAutores">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"          Binding="{Binding AutorId}"        Width="55"  ElementStyle="{StaticResource MutedMonoCell}"/>
+                            <DataGridTextColumn Header="Nombre"      Binding="{Binding NombreCompleto}" Width="*"/>
+                            <DataGridTextColumn Header="Email"       Binding="{Binding Email}"          Width="200" ElementStyle="{StaticResource AccentCell}"/>
+                            <DataGridTextColumn Header="Institución" Binding="{Binding Institucion}"    Width="180"/>
+                            <DataGridTextColumn Header="ORCID"       Binding="{Binding ORCID}"          Width="160" ElementStyle="{StaticResource MutedMonoCell}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </Grid>
+
+            <!-- ───────── PAGE: PRÉSTAMOS ───────── -->
+            <Grid x:Name="PagePrestamos" Grid.Row="1" Margin="24,20,24,20" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="14"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <TextBlock Text="Préstamos Digitales" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Button HorizontalAlignment="Right" Content="+ Nuevo Préstamo"
+                            Style="{StaticResource BtnPrimary}" Height="36" Click="AbrirModalNuevoPrestamo"/>
+                </Grid>
+                <Border Grid.Row="2" Style="{StaticResource TableCard}">
+                    <DataGrid x:Name="GridPrestamos">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"       Binding="{Binding PrestamoId}"                                Width="55"  ElementStyle="{StaticResource MutedMonoCell}"/>
+                            <DataGridTextColumn Header="Tesis"    Binding="{Binding TesisTitulo}"                               Width="*"/>
+                            <DataGridTextColumn Header="#Usuario" Binding="{Binding UsuarioId}"                                  Width="80"  ElementStyle="{StaticResource MutedMonoCell}"/>
+                            <DataGridTextColumn Header="Inicio"   Binding="{Binding FechaInicio,       StringFormat='dd/MM/yy'}" Width="90"/>
+                            <DataGridTextColumn Header="Vence"    Binding="{Binding FechaVencimiento,  StringFormat='dd/MM/yy'}" Width="90"/>
+                            <DataGridTemplateColumn Header="Estado" Width="110">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="5" Padding="8,3"
+                                                HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="#1A2744"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Estado}" Value="Vencido">
+                                                            <Setter Property="Background" Value="#3A1A1A"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Estado}" Value="Devuelto">
+                                                            <Setter Property="Background" Value="#1E2229"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding Estado}" FontFamily="Consolas" FontSize="11" FontWeight="SemiBold">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="#4F8EF7"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Estado}" Value="Vencido">
+                                                                <Setter Property="Foreground" Value="#E05252"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Estado}" Value="Devuelto">
+                                                                <Setter Property="Foreground" Value="#8B8F9E"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Acción" Width="105">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="↩ Devolver"
+                                                Style="{StaticResource BtnSecondary}"
+                                                Padding="8,4" FontSize="12"
+                                                Click="DevolverPrestamo_Click"
+                                                Tag="{Binding PrestamoId}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </Grid>
+
+            <!-- ───────── PAGE: RESEÑAS ───────── -->
+            <Grid x:Name="PageResenas" Grid.Row="1" Margin="24,20,24,20" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="14"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <TextBlock Text="Reseñas Publicadas" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Button HorizontalAlignment="Right" Content="+ Nueva Reseña"
+                            Style="{StaticResource BtnPrimary}" Height="36" Click="AbrirModalNuevaResena"/>
+                </Grid>
+                <Border Grid.Row="2" Style="{StaticResource TableCard}">
+                    <DataGrid x:Name="GridResenas">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Tesis"    Binding="{Binding TesisTitulo}"  Width="*"/>
+                            <DataGridTextColumn Header="#Usuario" Binding="{Binding UsuarioId}"     Width="80"  ElementStyle="{StaticResource MutedMonoCell}"/>
+                            <DataGridTextColumn Header="★"         Binding="{Binding Calificacion}" Width="50"  ElementStyle="{StaticResource AmberCell}"/>
+                            <DataGridTextColumn Header="Reseña"   Binding="{Binding Texto}"         Width="280"/>
+                            <DataGridTextColumn Header="Fecha"    Binding="{Binding FechaPublicacion, StringFormat='dd/MM/yyyy'}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </Grid>
+
+            <!-- ───────── PAGE: DASHBOARD ───────── -->
+            <ScrollViewer x:Name="PageDashboard" Grid.Row="1"
+                          Margin="24,20,24,20"
+                          VerticalScrollBarVisibility="Auto"
+                          Visibility="Collapsed">
+                <StackPanel>
+                    <UniformGrid Columns="4" Rows="1" Margin="0,0,0,16">
+                        <Border Style="{StaticResource StatCard}">
+                            <StackPanel>
+                                <TextBlock Text="TESIS" Foreground="#8B8F9E" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="DashTesis" Text="—" Foreground="#4F8EF7" FontFamily="Consolas" FontSize="32" FontWeight="Bold"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource StatCard}">
+                            <StackPanel>
+                                <TextBlock Text="AUTORES" Foreground="#8B8F9E" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="DashAutores" Text="—" Foreground="#38D9A9" FontFamily="Consolas" FontSize="32" FontWeight="Bold"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource StatCard}">
+                            <StackPanel>
+                                <TextBlock Text="PRÉSTAMOS" Foreground="#8B8F9E" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="DashPrestamos" Text="—" Foreground="#F0A500" FontFamily="Consolas" FontSize="32" FontWeight="Bold"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource StatCard}" Margin="0">
+                            <StackPanel>
+                                <TextBlock Text="RESEÑAS" Foreground="#8B8F9E" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="DashResenas2" Text="—" Foreground="#E05252" FontFamily="Consolas" FontSize="32" FontWeight="Bold"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <Border Background="#161920" BorderBrush="#28303D" BorderThickness="1" CornerRadius="10" Padding="22,18">
+                        <StackPanel>
+                            <TextBlock Text="Información del Sistema" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Ellipse Width="7" Height="7" Fill="#38D9A9" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                                        <TextBlock Text="API REST: localhost:7001" FontSize="13" Foreground="#8B8F9E"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Ellipse Width="7" Height="7" Fill="#4F8EF7" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                                        <TextBlock Text="Base de datos: SQL Server" FontSize="13" Foreground="#8B8F9E"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="7" Height="7" Fill="#F0A500" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                                        <TextBlock Text="ORM: Entity Framework Core 8" FontSize="13" Foreground="#8B8F9E"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Ellipse Width="7" Height="7" Fill="#38D9A9" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                                        <TextBlock Text="Arquitectura: 3 capas distribuidas" FontSize="13" Foreground="#8B8F9E"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Ellipse Width="7" Height="7" Fill="#4F8EF7" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                                        <TextBlock Text="Patrón UI: MVVM" FontSize="13" Foreground="#8B8F9E"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="7" Height="7" Fill="#F0A500" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                                        <TextBlock Text="Patrón Datos: Repository" FontSize="13" Foreground="#8B8F9E"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- STATUS BAR -->
+            <Border Grid.Row="2" Background="#161920"
+                    BorderBrush="#28303D" BorderThickness="0,1,0,0">
+                <Grid Margin="24,0">
+                    <TextBlock Text="{Binding MensajeEstado}"
+                               Foreground="#8B8F9E" FontSize="11" FontFamily="Consolas"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text="Juan Eduardo Monagas Fernández · SGBTD 2025"
+                               Foreground="#2E3A4E" FontSize="11"
+                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ═══════════════════════════════════════════════
+             MODAL — Nueva Tesis
+             ═══════════════════════════════════════════════ -->
+        <Grid Grid.ColumnSpan="2" x:Name="OverlayNuevaTesis" Visibility="Collapsed">
+            <Rectangle Fill="#000000" Opacity="0.65"/>
+            <Border Background="#161920" BorderBrush="#28303D" BorderThickness="1"
+                    CornerRadius="12" Width="500" MaxHeight="580"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28">
+                <StackPanel>
+                    <Grid Margin="0,0,0,20">
+                        <TextBlock Text="Registrar Nueva Tesis" FontSize="16" FontWeight="SemiBold"/>
+                        <Button Content="×" HorizontalAlignment="Right"
+                                Style="{StaticResource BtnSecondary}"
+                                Padding="10,4" FontSize="18"
+                                Click="CerrarModalNuevaTesis"/>
+                    </Grid>
+                    <StackPanel Margin="0,0,0,14">
+                        <TextBlock Text="Título" Foreground="#8B8F9E" FontSize="12" Margin="0,0,0,5"/>
+                        <TextBox x:Name="NTitulo" Style="{StaticResource DarkInput}" Height="36"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,14">
+                        <TextBlock Text="Resumen" Foreground="#8B8F9E" FontSize="12" Margin="0,0,0,5"/>
+                        <TextBox x:Name="NResumen" Style="{StaticResource DarkInput}" Height="72"
+                                 AcceptsReturn="True" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Año" Foreground="#8B8F9E" FontSize="12" Margin="0,0,0,5"/>
+                            <TextBox x:Name="NAnio" Style="{StaticResource DarkInput}" Height="36" Text="2025"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="URL del Archivo" Foreground="#8B8F9E" FontSize="12" Margin="0,0,0,5"/>
+                            <TextBox x:Name="NUrl" Style="{StaticResource DarkInput}" Height="36"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                        <Button Content="Cancelar" Style="{StaticResource BtnSecondary}"
+                                Margin="0,0,10,0" Click="CerrarModalNuevaTesis"/>
+                        <Button Content="Registrar Tesis" Style="{StaticResource BtnPrimary}"
+                                Click="GuardarNuevaTesis"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+    </Grid>
+</Window>

@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nuevo perfil",
+    "Projects": [
+      {
+        "Path": "SGBTD.API\\SGBTD.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "SGBTD.Client\\SGBTD.Client.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
